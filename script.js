@@ -1,5 +1,5 @@
 
-/* Automatic copyright year */
+/* Dynamic copyright year */
 
 const yearElement = document.getElementById("year");
 
@@ -7,35 +7,27 @@ if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
 }
 
-/* Scroll reveal animation */
+/* Mobile navigation */
 
-const revealElements = document.querySelectorAll(".reveal");
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
 
-if ("IntersectionObserver" in window) {
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
 
-  const observer = new IntersectionObserver((entries) => {
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation"
+    );
+  });
 
-    entries.forEach((entry) => {
-
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
     });
-
-  }, {
-    threshold: 0.12
   });
-
-  revealElements.forEach((element) => {
-    observer.observe(element);
-  });
-
-} else {
-
-  revealElements.forEach((element) => {
-    element.classList.add("visible");
-  });
-
 }
