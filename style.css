@@ -342,15 +342,89 @@ footer .links {
   margin: 0;
 }
 
-/* ===== 14. Home page ===== */
-.photo {
+/* ===== 14. Home page: 3D profile flip card ===== */
+.profile-card {
   display: block;
-  width: 170px;
-  height: 170px;
+  width: 230px;
+  height: 300px;
+  margin: 2rem auto 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1000px;
+  text-align: center;
+  font: inherit;
+}
+
+.profile-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .8s ease;
+}
+
+.profile-card:hover .profile-card-inner,
+.profile-card:focus-visible .profile-card-inner,
+.profile-card.is-flipped .profile-card-inner {
+  transform: rotateY(180deg);
+}
+
+.profile-card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 3px solid var(--leaf);
+  border-radius: 18px;
+  background: var(--surface);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 25%);
+}
+
+.profile-card-front img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 50%;
-  border: 4px solid var(--leaf);
-  margin-top: 2rem;
+}
+
+.profile-card-hint {
+  position: absolute;
+  bottom: 12px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: rgb(0 0 0 / 65%);
+  color: white;
+  font-size: .8rem;
+}
+
+.profile-card-back {
+  transform: rotateY(180deg);
+  padding: 1.2rem;
+  gap: .8rem;
+  color: var(--ink);
+}
+
+.profile-card-back strong {
+  font: 600 1.5rem Fraunces, Georgia, serif;
+  color: var(--leaf);
+}
+
+.profile-card-back p {
+  margin: 0;
+  font-size: .95rem;
+}
+
+.profile-card:focus-visible {
+  outline: 3px solid var(--leaf);
+  outline-offset: 6px;
 }
 
 .grid > .wide {
@@ -564,6 +638,11 @@ h1 span {
   nav > a,
   .menu summary {
     padding: .4rem .6rem;
+  }
+
+  .profile-card {
+    width: 210px;
+    height: 280px;
   }
 }
 
