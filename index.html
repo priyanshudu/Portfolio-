@@ -35,37 +35,25 @@
     </nav>
   </header>
 
-  <main class="grid">
+  <button class="profile-card wide" type="button" aria-pressed="false">
+  <span class="profile-card-inner">
 
-   <img
-  class="photo wide"
-  src="certificates/my photo.jpeg"
-  alt="Priyanshu Dubey"
-  onerror="this.onerror=null;this.src='photo-placeholder.svg'"
->
+    <span class="profile-card-face profile-card-front">
+      <img src="certificates/my photo.jpeg"
+           alt="Priyanshu Dubey"
+           onerror="this.onerror=null;this.src='photo-placeholder.svg'">
+      <span class="profile-card-hint">Hover or click to flip</span>
+    </span>
 
-    <h1>Full-stack developer who cares about the planet.</h1>
+    <span class="profile-card-face profile-card-back">
+      <strong>Priyanshu Dubey</strong>
+      <span>M.Sc. IT Student</span>
+      <p>Full-stack developer interested in web development, AI and Data Science.</p>
+      <span>Mumbai, India</span>
+    </span>
 
-    <p>
-      I’m Priyanshu, an M.Sc. IT student in Mumbai. I build web apps with
-      Node.js, Express and MySQL, and I’m looking for an internship or
-      part-time role.
-    </p>
-
-    <p>
-      <a class="btn" href="projects.html">See my projects</a>
-      <a class="btn alt" href="contact.html">Contact me</a>
-    </p>
-
-    <p>Tip: click a falling leaf to pin it.</p>
-
-    <div class="stage wide">
-      <img class="dog" src="animals/dog.webp" alt="Dog walking">
-      <img class="cat" src="animals/cat.webp" alt="Cat walking">
-      <img class="monkey" src="animals/monkey.webp" alt="Monkey swinging between trees">
-    </div>
-
-  </main>
+  </span>
+</button>
 
   <footer>
     <p class="links">
