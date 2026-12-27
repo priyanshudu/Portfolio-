@@ -345,6 +345,7 @@ footer .links {
 /* ===== 14. Home page: 3D profile flip card ===== */
 .profile-card {
   display: block;
+  position: relative;
   width: 230px;
   height: 300px;
   margin: 2rem auto 0;
@@ -355,6 +356,8 @@ footer .links {
   perspective: 1000px;
   text-align: center;
   font: inherit;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 .profile-card-inner {
@@ -363,13 +366,19 @@ footer .links {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform .8s ease;
+  -webkit-transform-style: preserve-3d;
+  transition: transform .8s cubic-bezier(.2, .7, .3, 1);
 }
 
-.profile-card:hover .profile-card-inner,
-.profile-card:focus-visible .profile-card-inner,
 .profile-card.is-flipped .profile-card-inner {
   transform: rotateY(180deg);
+}
+
+/* Hover animation only on devices that support hover */
+@media (hover: hover) and (pointer: fine) {
+  .profile-card:hover .profile-card-inner {
+    transform: rotateY(180deg);
+  }
 }
 
 .profile-card-face {
@@ -386,6 +395,10 @@ footer .links {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   box-shadow: 0 10px 30px rgb(0 0 0 / 25%);
+}
+
+.profile-card-front {
+  transform: rotateY(0deg);
 }
 
 .profile-card-front img {
