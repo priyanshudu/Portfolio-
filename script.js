@@ -1,160 +1,82 @@
-// ================================
-// PRIYANSHU DUBEY PORTFOLIO JS
-// ================================
-
-// Mobile menu
-const menuBtn = document.getElementById("menuBtn");
-const nav = document.getElementById("nav");
-
-menuBtn.addEventListener("click", () => {
-  nav.classList.toggle("open");
-  const icon = menuBtn.querySelector("i");
-  icon.classList.toggle("fa-bars");
-  icon.classList.toggle("fa-xmark");
-});
-
-// Close mobile menu after clicking a link
-document.querySelectorAll("nav a").forEach(link => {
-  link.addEventListener("click", () => nav.classList.remove("open"));
-});
-
-// Active navigation link while scrolling
-const sections = document.querySelectorAll("main section[id]");
-const navLinks = document.querySelectorAll("nav a");
-
-const updateActiveNav = () => {
-  let current = "home";
-
-  sections.forEach(section => {
-    const sectionTop = section.offsetTop - 160;
-    if (window.scrollY >= sectionTop) {
-      current = section.id;
+// Falling leaves that drift away from the cursor
+const c=document.getElementById('leaves'),x=c.getContext('2d');
+let w,h,mx=-999,my=-999;
+const size=()=>{w=c.width=innerWidth;h=c.height=innerHeight};size();
+addEventListener('resize',size);
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+const facts=['M.Sc. IT student','Full-stack developer','Node.js + Express','MySQL + MongoDB','Python + data science','Climate and ML','Based in Mumbai'];
+let next=0;
+const L=Array.from({length:28},()=>({x:Math.random()*w,y:Math.random()*h,s:6+Math.random()*9,a:Math.random()*6,v:.4+Math.random()*.8}));
+function draw(move){
+  x.clearRect(0,0,w,h);
+  for(const l of L){
+    if(move&&!l.t){
+      l.y+=l.v;l.a+=.01;l.x+=Math.sin(l.a);
+      const dx=l.x-mx,dy=l.y-my,d=Math.hypot(dx,dy);
+      if(d<100&&d>0){l.x+=dx/d*3;l.y+=dy/d*3}
+      if(l.y>h+20){l.y=-20;l.x=Math.random()*w}
     }
-  });
-
-  navLinks.forEach(link => {
-    link.classList.toggle(
-      "active",
-      link.getAttribute("href") === `#${current}`
-    );
-  });
-};
-
-window.addEventListener("scroll", updateActiveNav);
-
-// Back to top button
-const topBtn = document.getElementById("topBtn");
-
-window.addEventListener("scroll", () => {
-  topBtn.classList.toggle("show", window.scrollY > 500);
-});
-
-topBtn.addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
-
-// Typing effect
-const typingText = document.getElementById("typingText");
-const roles = [
-  "Full-Stack Development",
-  "Backend Development",
-  "Software Development",
-  "Building Real-World Applications"
-];
-
-let roleIndex = 0;
-let charIndex = 0;
-let deleting = false;
-
-function typeRole() {
-  const currentRole = roles[roleIndex];
-
-  if (!deleting) {
-    typingText.textContent = currentRole.substring(0, charIndex + 1);
-    charIndex++;
-
-    if (charIndex === currentRole.length) {
-      deleting = true;
-      setTimeout(typeRole, 1400);
-      return;
-    }
-  } else {
-    typingText.textContent = currentRole.substring(0, charIndex - 1);
-    charIndex--;
-
-    if (charIndex === 0) {
-      deleting = false;
-      roleIndex = (roleIndex + 1) % roles.length;
-    }
+    x.save();x.translate(l.x,l.y);x.rotate(l.a);x.fillStyle='#7cb342';
+    x.beginPath();x.ellipse(0,0,l.s,l.s/2.2,0,0,7);x.fill();x.restore();
+    if(l.t){x.font='700 15px Karla,sans-serif';x.fillStyle=getComputedStyle(document.body).color;x.fillText(l.t,Math.min(l.x+14,w-x.measureText(l.t).width-8),l.y+5)}
   }
-
-  setTimeout(typeRole, deleting ? 45 : 75);
 }
-
-typeRole();
-
-// Reveal sections on scroll
-const revealElements = document.querySelectorAll(".reveal");
-
-const observer = new IntersectionObserver(
-  entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  {
-    threshold: 0.12
-  }
-);
-
-revealElements.forEach(element => observer.observe(element));
-
-// Theme toggle
-const themeToggle = document.getElementById("themeToggle");
-
-themeToggle.addEventListener("click", () => {
-  document.body.classList.toggle("light");
-
-  const isLight = document.body.classList.contains("light");
-  localStorage.setItem("portfolioTheme", isLight ? "light" : "dark");
+// Click or tap a leaf to pin it and read a fact
+addEventListener('click',e=>{
+  if(e.target.closest('a'))return;
+  const l=L.find(l=>Math.hypot(l.x-e.clientX,l.y-e.clientY)<28);
+  if(!l)return;
+  l.t=l.t?'':facts[next++%facts.length];
+  draw(false);
 });
-
-if (localStorage.getItem("portfolioTheme") === "light") {
-  document.body.classList.add("light");
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Headline words rise one by one; sections appear on scroll
+const h1=document.querySelector('h1');
+h1.innerHTML=h1.textContent.split(' ').map((t,i)=>`<span style="--i:${i}">${t}</span>`).join(' ');
+if(!still){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('hide');io.unobserve(e.target)}}));
+  document.querySelectorAll('article').forEach(a=>{a.classList.add('hide');io.observe(a)});
 }
+if(still)draw(false);
+else(function loop(){draw(true);requestAnimationFrame(loop)})();
 
-// Current year
-document.getElementById("year").textContent = new Date().getFullYear();
-// ================================
-// WALKING SLOTH
-// ================================
+// Day / night switch, remembered between pages
+const root=document.documentElement, btn=document.createElement('button');
+const setTheme=t=>{root.dataset.theme=t;btn.textContent=t==='day'?'🌙':'☀️';btn.setAttribute('aria-label',t==='day'?'Switch to night theme':'Switch to day theme')};
+let saved='night';try{saved=localStorage.getItem('theme')||saved}catch(e){}
+btn.className='theme';setTheme(saved);
+btn.onclick=()=>{const t=root.dataset.theme==='day'?'night':'day';setTheme(t);try{localStorage.setItem('theme',t)}catch(e){};draw(false)};
+document.querySelector('nav').append(btn);
 
-const sloth = document.getElementById("walkingSloth");
-
-if (sloth) {
-  let x = 40;
-  let direction = 1; // 1 = right, -1 = left
-  const speed = 2.8;
-
-  function walkSloth() {
-    x += speed * direction;
-
-    // Turn around at edges
-    if (x > window.innerWidth - 130) {
-      direction = -1;
-      sloth.classList.add("facing-left");
-    }
-    if (x < 20) {
-      direction = 1;
-      sloth.classList.remove("facing-left");
-    }
-
-    sloth.style.left = x + "px";
-    requestAnimationFrame(walkSloth);
+// Little sparkles when a button or your name is hovered
+if(!still)document.querySelectorAll('.btn,header strong').forEach(el=>el.addEventListener('pointerenter',()=>{
+  const r=el.getBoundingClientRect();
+  for(let i=0;i<7;i++){
+    const s=document.createElement('i');s.className='spark';s.textContent='✦';
+    s.style.left=r.left+Math.random()*r.width+'px';s.style.top=r.top+Math.random()*r.height+'px';
+    document.body.append(s);setTimeout(()=>s.remove(),700);
   }
+}));
 
-  walkSloth();
-}
+// Close the About menu on an outside click or Escape
+const menu=document.querySelector('.menu');
+addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});
+
+// Eye button: show the certificate in a popup
+document.querySelectorAll('.view').forEach(b=>b.addEventListener('click',()=>{
+  const d=document.createElement('dialog');d.className='viewer';
+  d.innerHTML='<button>✕ Close</button><img><p hidden>Certificate image has not been added yet.</p>';
+  const img=d.querySelector('img');img.alt=b.dataset.title;
+  img.onerror=()=>{img.remove();d.querySelector('p').hidden=false};
+  img.src=b.dataset.src;
+  d.querySelector('button').onclick=()=>d.close();
+  d.onclose=()=>d.remove();
+  document.body.append(d);d.showModal();
+}));
+
+// Animal stage: drop any missing clip, hide the stage if none exist
+document.querySelectorAll('.stage img').forEach(a=>{
+  const gone=()=>{const s=a.parentNode;a.remove();if(s&&!s.querySelector('img'))s.remove()};
+  if(a.complete&&!a.naturalWidth)gone();else a.onerror=gone;
+});
