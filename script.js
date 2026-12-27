@@ -103,10 +103,12 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // ===== 4. Headline words rise one by one =====
 const h1 = document.querySelector('h1');
 
-h1.innerHTML = h1.textContent
-  .split(' ')
-  .map((t, i) => `<span style="--i:${i}">${t}</span>`)
-  .join(' ');
+if (h1) {
+  h1.innerHTML = h1.textContent
+    .split(' ')
+    .map((t, i) => `<span style="--i:${i}">${t}</span>`)
+    .join(' ');
+}
 
 // ===== 5. Sections appear on scroll =====
 if (!still) {
@@ -168,7 +170,11 @@ btn.onclick = () => {
   draw(false);
 };
 
-document.querySelector('nav').append(btn);
+const nav = document.querySelector('nav');
+
+if (nav) {
+  nav.append(btn);
+}
 
 // ===== 7. Little sparkles on hover =====
 if (!still) {
@@ -194,17 +200,19 @@ if (!still) {
 // ===== 8. Close About menu on outside click or Escape =====
 const menu = document.querySelector('.menu');
 
-addEventListener('click', e => {
-  if (!menu.contains(e.target)) {
-    menu.open = false;
-  }
-});
+if (menu) {
+  addEventListener('click', e => {
+    if (!menu.contains(e.target)) {
+      menu.open = false;
+    }
+  });
 
-addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    menu.open = false;
-  }
-});
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      menu.open = false;
+    }
+  });
+}
 
 // ===== 9. Certificate viewer =====
 document.querySelectorAll('.view').forEach(b => {
@@ -251,7 +259,7 @@ document.querySelectorAll('.stage img').forEach(a => {
   }
 });
 
-// ===== 11. Profile card: flip on click or tap =====
+// ===== 11. Profile card: 3D flip on click or tap =====
 document.querySelectorAll('.profile-card').forEach(card => {
   card.addEventListener('click', () => {
     const flipped = card.classList.toggle('is-flipped');
