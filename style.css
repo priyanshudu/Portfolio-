@@ -470,15 +470,7 @@ main > h2 {
 
 /* ===== 18. Page transitions ===== */
 @view-transition {
-  navigation: auto;
-}
-
-::view-transition-old(root) {
-  animation: .25s ease both out;
-}
-
-::view-transition-new(root) {
-  animation: .45s .15s ease both in;
+  navigation: none;
 }
 
 @keyframes out {
