@@ -1,67 +1,322 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Home | Priyanshu Dubey</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Priyanshu Dubey, an M.Sc. IT student interested in software development, AI and Data Science.">
 
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+  <title>Priyanshu Dubey | Developer Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
-  <canvas id="leaves" aria-hidden="true"></canvas>
 
-  <header>
-    <strong>Priyanshu Dubey</strong>
+  <div class="background-glow"></div>
+  <div class="background-glow second"></div>
 
-    <nav>
-      <a href="index.html" aria-current="page">Home</a>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">PD<span>.</span></a>
 
-      <details class="menu">
-        <summary>About me ▾</summary>
-        <div>
-          <a href="about.html">About me</a>
-          <a href="experience.html">Experience</a>
-          <a href="education.html">Education</a>
-        </div>
-      </details>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+      </nav>
 
-      <a href="projects.html">Projects</a>
-      <a href="skills.html">Skills</a>
-      <a href="certifications.html">Certifications</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+      <a href="#contact" class="nav-contact">Let's Connect ↗</a>
+    </div>
   </header>
 
-  <button class="profile-card wide" type="button" aria-pressed="false">
-  <span class="profile-card-inner">
+  <main>
 
-    <span class="profile-card-face profile-card-front">
-      <img src="certificates/my photo.jpeg"
-           alt="Priyanshu Dubey"
-           onerror="this.onerror=null;this.src='photo-placeholder.svg'">
-      <span class="profile-card-hint">Hover or click to flip</span>
-    </span>
+    <!-- Hero -->
+    <div class="container hero">
 
-    <span class="profile-card-face profile-card-back">
-      <strong>Priyanshu Dubey</strong>
-      <span>M.Sc. IT Student</span>
-      <p>Full-stack developer interested in web development, AI and Data Science.</p>
-      <span>Mumbai, India</span>
-    </span>
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          AVAILABLE FOR INTERNSHIPS
+        </div>
 
-  </span>
-</button>
+        <h1>
+          Hello, I'm<br>
+          Priyanshu <span>Dubey.</span>
+        </h1>
+
+        <p class="hero-description">
+          An M.Sc. IT student based in Mumbai, interested in building
+          useful software, exploring Artificial Intelligence and
+          understanding how technology solves real-world problems.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#projects" class="button primary">Explore My Work ↗</a>
+          <a href="https://github.com/priyanshudu" target="_blank" rel="noopener noreferrer" class="button secondary">GitHub ↗</a>
+        </div>
+
+        <div class="hero-note">
+          SOFTWARE DEVELOPMENT · DATA SCIENCE · AI
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="photo-orbit"></div>
+
+        <div class="photo-frame">
+          <img
+            src="certificates/my photo.jpeg"
+            alt="Priyanshu Dubey"
+            onerror="this.onerror=null;this.src='photo-placeholder.svg';"
+          >
+        </div>
+
+        <div class="photo-tag">MUMBAI, INDIA</div>
+        <div class="photo-tag right">DEVELOPER / STUDENT</div>
+      </div>
+
+    </div>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container reveal">
+
+        <div class="section-heading">
+          <div class="section-label">01 / About Me</div>
+          <h2>A little about myself.</h2>
+          <p>
+            Learning, building and continuously improving my understanding
+            of technology.
+          </p>
+        </div>
+
+        <div class="about-grid">
+
+          <div class="about-card">
+            <h3>Who am I?</h3>
+            <p>
+              I am a Computer Science graduate currently pursuing
+              M.Sc. IT. My interests include full-stack development,
+              databases, data analysis and machine learning.
+              I enjoy understanding how applications work behind
+              the scenes and how different technologies come together
+              to build a complete product.
+            </p>
+          </div>
+
+          <div class="about-facts">
+            <div class="fact">
+              <strong>M.Sc. IT</strong>
+              <span>Current Education</span>
+            </div>
+
+            <div class="fact">
+              <strong>Mumbai</strong>
+              <span>Location</span>
+            </div>
+
+            <div class="fact">
+              <strong>Full Stack</strong>
+              <span>Development Interest</span>
+            </div>
+
+            <div class="fact">
+              <strong>AI & Data</strong>
+              <span>Learning Interest</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container reveal">
+
+        <div class="section-heading">
+          <div class="section-label">02 / Technical Skills</div>
+          <h2>Technologies I work with.</h2>
+          <p>
+            A collection of programming languages, tools and technologies
+            I have studied and used in my projects.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+
+          <article class="skill-card">
+            <div class="skill-number">01 / LANGUAGES</div>
+            <h3>Programming</h3>
+            <p>JavaScript, Python, Java, C, SQL</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-number">02 / BACKEND</div>
+            <h3>Backend Development</h3>
+            <p>Node.js, Express.js, REST APIs, JWT</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-number">03 / DATABASE</div>
+            <h3>Databases</h3>
+            <p>MySQL, PostgreSQL, MongoDB, Firebase, Supabase, Redis</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-number">04 / FRONTEND</div>
+            <h3>Web Development</h3>
+            <p>HTML, CSS, Sass, JavaScript, Vue.js, TypeScript</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-number">05 / DATA & AI</div>
+            <h3>Data Science</h3>
+            <p>Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-number">06 / TOOLS</div>
+            <h3>Tools & Cloud</h3>
+            <p>Git, GitHub, Linux, AWS fundamentals</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container reveal">
+
+        <div class="section-heading">
+          <div class="section-label">03 / Selected Work</div>
+          <h2>Things I've worked on.</h2>
+          <p>
+            Some projects through which I have explored application
+            development, backend systems and databases.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+
+          <article class="project-card">
+            <div class="project-index">PROJECT 01</div>
+            <h3>Online Job Application System</h3>
+            <p>
+              A web-based application and CV management system with
+              user applications, administrator functionality,
+              application tracking and Excel export.
+            </p>
+            <div class="project-tags">
+              <span>HTML</span>
+              <span>JavaScript</span>
+              <span>Node.js</span>
+              <span>Express</span>
+              <span>Supabase</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-index">PROJECT 02</div>
+            <h3>Online Learning Platform</h3>
+            <p>
+              An online learning application with course progression,
+              sequential lesson unlocking and quizzes with an
+              80% passing requirement.
+            </p>
+            <div class="project-tags">
+              <span>Vue.js</span>
+              <span>TypeScript</span>
+              <span>Node.js</span>
+              <span>MySQL</span>
+              <span>Redis</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="container reveal">
+
+        <div class="section-heading">
+          <div class="section-label">04 / Education</div>
+          <h2>My academic journey.</h2>
+        </div>
+
+        <div class="education-list">
+
+          <div class="education-item">
+            <div class="education-year">CURRENT</div>
+            <div>
+              <h3>M.Sc. Information Technology</h3>
+              <p>University Department of Information Technology, University of Mumbai</p>
+            </div>
+          </div>
+
+          <div class="education-item">
+            <div class="education-year">2023 – 2026</div>
+            <div>
+              <h3>B.Sc. Computer Science</h3>
+              <p>Mithibai College, University of Mumbai</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container reveal">
+
+        <div class="contact-box">
+          <div class="section-label">05 / Contact</div>
+
+          <h2>Let's connect.</h2>
+
+          <p>
+            Interested in discussing technology, projects or internship
+            opportunities? Feel free to connect with me.
+          </p>
+
+          <a
+            href="https://www.linkedin.com/in/priyanshu-dubey-137a7a204/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="button primary"
+          >
+            Connect on LinkedIn ↗
+          </a>
+
+          <div class="social-links">
+            <a href="https://github.com/priyanshudu" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/priyanshu-dubey-137a7a204/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
 
   <footer>
-    <p class="links">
-      <a href="mailto:dpriyanshu498@gmail.com">Email</a>
-      <a href="https://github.com/priyanshudu">GitHub</a>
-    </p>
+    <div class="container footer-inner">
+      <div>Designed & built by <span>Priyanshu Dubey</span></div>
+      <div>© <span id="year"></span> All rights reserved.</div>
+    </div>
   </footer>
 
-  <script src="script.js"></script>
 </body>
 </html>
